@@ -32,7 +32,7 @@ def gemeover(screen: pg.Surface) -> None:
     kr_surf.set_alpha(200)  # 透明度
     kr_surf.fill((0, 0, 0)) # 背景を黒で塗りつぶす (半透明の黒画面になる)
 
-    font = pg.font.Font(None, 80) # Noneはデフォルトフォント
+    font = pg.font.Font(None, 80)  # Noneはデフォルトフォント
     text_surf = font.render("Game Over", True, (255, 255, 255)) # 白文字
     kr_surf.blit(text_surf, [400,300])
 
@@ -40,15 +40,17 @@ def gemeover(screen: pg.Surface) -> None:
     kk3_img = pg.image.load("fig/8.png")
     kk2_rct = kk2_img.get_rect()
     kk3_rct = kk3_img.get_rect()
-    kk2_rct.center = 750, 310
-    kk3_rct.center = 350, 310
+    kk2_rct.center = 750, 310  # 描画する座標
+    kk3_rct.center = 350, 310  # 描画する座標
     kr_surf.blit(kk2_img, kk2_rct)
     kr_surf.blit(kk3_img, kk3_rct)
-
     screen.blit(kr_surf, (0, 0))  # 画面全体にkr_surfを描画
 
-
-
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
+        bb_imgs.append(bb_img)
 
 
 def main():
