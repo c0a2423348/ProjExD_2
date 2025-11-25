@@ -28,6 +28,13 @@ def check_bound(rct:pg.Rect)->tuple[bool, bool]:
     return yoko, tate
 
 def gemeover(screen: pg.Surface) -> None:
+    """
+    引数：ゲームのメイン画面Surface
+    戻り値：None
+    メイン画面上にゲームオーバーのオーバーレイを表示する。
+    画面を半透明の黒で覆い、「Game Over」テキストと
+    指定された画像（fig/8.png）を中央に表示する。
+    """
     kr_surf = pg.Surface((WIDTH,HEIGHT)) 
     kr_surf.set_alpha(200)  # 透明度
     kr_surf.fill((0, 0, 0)) # 背景を黒で塗りつぶす (半透明の黒画面になる)
