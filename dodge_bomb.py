@@ -28,12 +28,20 @@ def check_bound(rct:pg.Rect)->tuple[bool, bool]:
     return yoko, tate
 
 def gemeover(screen: pg.Surface) -> None:
-    kr_img = pg.Surface((WIDTH,HEIGHT)) #空のSf
-    pg.Rect(0,0,WIDTH,HEIGHT)
-    kr_set_alpha(200)
-    font = pg.font.Font(None, 150)  # Noneはデフォルトフォント
-    text_surf = font.render("Game Over", True, (255, 255, 255))  # 白文字
-    kr_surf.blit(text_surf, text_rect)
+    kr_surf = pg.Surface((WIDTH,HEIGHT)) 
+    kr_surf.set_alpha(200)  # 透明度
+    kr_surf.fill((0, 0, 0)) # 背景を黒で塗りつぶす (半透明の黒画面になる)
+
+    font = pg.font.Font(None, 80) # Noneはデフォルトフォント
+    text_surf = font.render("Game Over", True, (255, 255, 255)) # 白文字
+    kr_surf.blit(text_surf, (WIDTH//2 - text_surf.get_width()//2, 200))
+
+    kk2_img = pg.image.load("fig/8.png")
+    kk2_rct = kk2_img.get_rect()
+    kk2_rct.center = WIDTH // 2, HEIGHT // 2
+    kr_surf.blit(kk2_img, kk2_rct)
+    screen.blit(kr_surf, (0, 0))  # 画面全体にkr_surfを描画
+
 
 
 
@@ -60,8 +68,11 @@ def main():
                 return
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾が衝突したら
             print("ゲームオーバー")
+            gemeover(screen) # gemeover関数を呼び出し、画面に描画
+            pg.display.update() # 描画を更新してユーザーに見せる
+            pg.time.wait(5000)
             return
-        
+
         screen.blit(bg_img, [0, 0]) 
 
         key_lst = pg.key.get_pressed()
@@ -92,7 +103,6 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
-
 
 if __name__ == "__main__":
     pg.init()
