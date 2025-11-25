@@ -27,6 +27,16 @@ def check_bound(rct:pg.Rect)->tuple[bool, bool]:
         tate = False
     return yoko, tate
 
+def gemeover(screen: pg.Surface) -> None:
+    kr_img = pg.Surface((WIDTH,HEIGHT)) #空のSf
+    pg.Rect(0,0,WIDTH,HEIGHT)
+    kr_set_alpha(200)
+    font = pg.font.Font(None, 150)  # Noneはデフォルトフォント
+    text_surf = font.render("Game Over", True, (255, 255, 255))  # 白文字
+    kr_surf.blit(text_surf, text_rect)
+
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -35,6 +45,7 @@ def main():
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
     bb_img = pg.Surface((20,20))  # 空のSurface
+
     pg.draw.circle(bb_img , (255, 0, 0),(10, 10), 10)
     bb_img.set_colorkey((0, 0, 0))
     bb_rct = bb_img.get_rect()
