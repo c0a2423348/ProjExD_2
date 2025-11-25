@@ -34,13 +34,19 @@ def gemeover(screen: pg.Surface) -> None:
 
     font = pg.font.Font(None, 80) # Noneはデフォルトフォント
     text_surf = font.render("Game Over", True, (255, 255, 255)) # 白文字
-    kr_surf.blit(text_surf, (WIDTH//2 - text_surf.get_width()//2, 200))
+    kr_surf.blit(text_surf, [400,300])
 
     kk2_img = pg.image.load("fig/8.png")
+    kk3_img = pg.image.load("fig/8.png")
     kk2_rct = kk2_img.get_rect()
-    kk2_rct.center = WIDTH // 2, HEIGHT // 2
+    kk3_rct = kk3_img.get_rect()
+    kk2_rct.center = 750, 310
+    kk3_rct.center = 350, 310
     kr_surf.blit(kk2_img, kk2_rct)
+    kr_surf.blit(kk3_img, kk3_rct)
+
     screen.blit(kr_surf, (0, 0))  # 画面全体にkr_surfを描画
+
 
 
 
